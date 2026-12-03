@@ -19,7 +19,7 @@ The system SHALL record actual meetup report, evidence, shopper confirmation and
 - **THEN** clock does not start
 
 ### Requirement: FUL-003 Delivery report, reminders and auto-confirmation
-The system SHALL notify shopper immediately after eligible report, remind on day 3 and 6 if unresolved, and auto-confirm after seven silent days under approved evidence rules; confirmation starts a separate seven-day dispute window.
+The system SHALL notify shopper immediately after eligible report, remind on day 3 and 6 if unresolved, and auto-confirm after seven silent days from the eligible delivery report recorded under FUL-005; confirmation starts a separate seven-day dispute window.
 
 #### Scenario: Early confirmation
 - **WHEN** shopper confirms within seven days
@@ -65,7 +65,7 @@ The system SHALL accept receipt only after verified funding, match order/product
 - **THEN** notify shopper distinctly from delivery confirmation
 
 ### Requirement: FUL-005 Handover and condition
-The system SHALL require authentic goods matching agreed condition; provide voluntary transaction-specific single-use code as confirmation, manual confirmation or reviewed alternative evidence; auto-confirm only with sufficient actual-delivery evidence and no contrary evidence. Mutually agreed reschedule/extension within original 30 days; private meetup details.
+The system SHALL require authentic goods matching agreed condition; support voluntary single-use transaction code or explicit shopper confirmation. No-code auto-confirmation requires independently attributable, order-linked proof of actual handover accepted by an authorised reviewer, with no unresolved contrary evidence. Keep meetup details private; any reschedule/extension requires mutual agreement within the original 30 days.
 
 #### Scenario: Code
 - **WHEN** shopper voluntarily supplies valid code at actual handover
@@ -75,9 +75,17 @@ The system SHALL require authentic goods matching agreed condition; provide volu
 - **WHEN** code used twice or for wrong order
 - **THEN** reject and audit
 
-#### Scenario: Unsupported
-- **WHEN** traveller reports delivery without sufficient evidence
-- **THEN** no auto-confirm or release
+#### Scenario: Corroborated handover without a code
+- **WHEN** a reviewer verifies an independent record (such as an authenticated shopper acknowledgement of actual receipt), matching the order, parties, goods and actual handover time, with no unresolved contradiction
+- **THEN** audit the eligibility decision and reason, prompt the shopper and start the silence period from the recorded eligible report; a non-confirmation acknowledgement does not itself start the dispute clock
+
+#### Scenario: Uncorroborated or conflicting evidence
+- **WHEN** proof is only a traveller statement, self-supplied photo, location, planned meetup or purchase receipt, or the available records conflict
+- **THEN** do not start or complete automatic confirmation based on that evidence; keep settlement blocked and route unresolved cases for authorised review; allow explicit shopper confirmation subject to dispute and exception rules
+
+#### Scenario: Late corroboration
+- **WHEN** independent evidence makes a previously ineligible report eligible several days after its first submission
+- **THEN** notify and start the seven-day silence period at recorded eligibility, without backdating; upon valid confirmation start a separate seven-day dispute window
 
 #### Scenario: No-show
 - **WHEN** either misses meetup

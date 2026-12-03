@@ -85,7 +85,7 @@ The system SHALL allow prices above/equal/below budget by consent, default 48h e
 - **THEN** use agreed price
 
 ### Requirement: OFR-006 Selection and amendments
-The system SHALL separate nonbinding R-005 selection from R-006 verified acceptance; no mock production acceptance; funded amendment requires bilateral consent, verified additional funding or original-tender refund, immutable versions and original 30-day cap.
+The system SHALL separate nonbinding R-005 selection from R-006 verified acceptance; no mock production acceptance; funded amendment requires bilateral consent, verified and reconciled funding or original-tender refund per PAY-014, immutable versions and the original 30-day cap.
 
 #### Scenario: Selection
 - **WHEN** owner selects before payment enabled
@@ -97,7 +97,7 @@ The system SHALL separate nonbinding R-005 selection from R-006 verified accepta
 
 #### Scenario: Decrease
 - **WHEN** approved reduction
-- **THEN** recalculate fee and obligation, track original-tender refund
+- **THEN** show the current terms as binding and the reduction as pending until all required refund and tender adjustments are verified and reconciled; apply revised fee and obligation only when the new version becomes effective
 
 #### Scenario: Late
 - **WHEN** amendment exceeds original 30 days

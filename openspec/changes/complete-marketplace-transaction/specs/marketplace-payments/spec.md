@@ -26,6 +26,9 @@ The system SHALL release normal traveller payment only after separate seven-day 
 #### Scenario: Window open
 - **WHEN** confirmation has not occurred or fewer than seven days since confirmation
 - **THEN** no release
+#### Scenario: Confirmed before the delivery cap
+- **WHEN** handover is manually confirmed on day 5 after funded acceptance and no dispute is open at the day 12 deadline
+- **THEN** the order may enter the first eligible weekly batch (for example day 14) if all other gates pass; do not impose a separate 30-day hold
 #### Scenario: Open dispute near deadline
 - **WHEN** dispute unresolved and provider retention deadline approaches
 - **THEN** no automatic seller release; alert human for approved exception, stop new incompatible commitments
@@ -151,7 +154,7 @@ The system SHALL scope direct-charge operations to verified immutable connected-
 - **THEN** release/live enablement blocked; existing obligations continue under approved fallback; no override to mark passed
 
 ### Requirement: PAY-014 Consented amendments and exact accounting
-The system SHALL require bilateral consent and immutable contract version for price, variant or quantity change; preserve original delivery and provider deadlines, enforce S$10 minimum and approved cap; verify additional same-merchant funding before effective increase; approved source-proportional original-tender refund on reduction; recompute fee and exact traveller net, reconcile all allocations without reassigning charges. No unsupported amendment path enabled.
+The system SHALL require bilateral consent and immutable contract version for price, variant or quantity change; preserve original delivery and provider deadlines, enforce S$10 minimum and approved cap; keep the current version until required same-merchant funding or the approved source-proportional original-tender refund and tender adjustments are verified and reconciled; recompute fees and traveller net without reassigning charges.
 
 #### Scenario: Increase
 - **WHEN** S$100 agreed changed to S$110 with both consents
@@ -159,7 +162,19 @@ The system SHALL require bilateral consent and immutable contract version for pr
 
 #### Scenario: Decrease
 - **WHEN** S$100 changed to S$90 by consent
-- **THEN** refund approved S$10 source proportionately and recalculate fee S$8.10/net S$81.90, track refund until final
+- **THEN** retain the S$100 version while the S$10 source-proportional refund is pending; on verified, reconciled success, activate the S$90 version with fee S$8.10 and net S$81.90 once
+
+#### Scenario: Reduction pending or unknown
+- **WHEN** a required refund or tender adjustment is pending or its outcome is unknown
+- **THEN** keep fulfilment and cancellation terms on the current version, reserve the adjustment, block overlapping amendments and affected payout, and reconcile before retry; accept timely cancellation or disputes without finalising conflicting money movements
+
+#### Scenario: Reduction fails without movement
+- **WHEN** all affected legs are authoritatively settled as failed or not executed and reconciliation confirms nothing moved
+- **THEN** close the proposal, keep the current version, release its adjustment hold if otherwise eligible, and notify both parties
+
+#### Scenario: Partial movement or conflicting event
+- **WHEN** some legs succeed but another fails, or cancellation or a dispute overtakes an unresolved reduction
+- **THEN** do not activate the revision automatically; preserve the current contract and amounts already moved, hold affected settlement and route for authorised reconciliation without duplicate refund or charge
 
 #### Scenario: Failure
 - **WHEN** increment fails or merchant/currency differs

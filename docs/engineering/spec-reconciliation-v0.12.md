@@ -18,3 +18,8 @@ Founder approved Q127–205 in owner-answers-v0.12.md, base main 59b17335, PR #3
 | Restored historical | REQ-005, ID-004, FUL-004/005, REV-001–003, HIST-001, COM-002, FLAG-001, POL-001, SAFE-001 | Cap, guest, shopper KYC, code, notices, 14-day reviews, five eligible orders, history, flags, category review and cancellation restrictions |
 
 Legal/contractual evidence remains separate: exact merchant role, Singapore payment-services perimeter and necessary regulator action, tax treatment, lawful eligibility/employment/customs/transport, consumer remedies, category-specific product law, privacy/IP and insurance, actual Stripe controls and cost/independent reserve/continuity. Do not put private operating thresholds or confidential evidence in public Git; reference redacted approval records. Foundation features depending on payments implement only approved nonfinancial interfaces first; test full obligations with R-006; no false completion. No business operation or real funds authorised by this PR.
+
+## Follow-up scenario coverage
+- PAY-003 / AC-08: early manual confirmation, seven-day dispute clearance and first eligible weekly payout; 30 days is the delivery cap only.
+- PAY-014 / OFR-006 / AC-18: current version during pending/unknown reduction, clean failure, partial movement and concurrent cancellation/dispute; activate only after reconciliation.
+- FUL-003 / FUL-005 / AC-21: no-code independent corroboration, unsupported/conflicting proof, and late eligibility without backdating. These are proposed cases; implementation and provider evidence are not claimed.
