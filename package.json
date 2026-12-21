@@ -4,12 +4,15 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.20.0"
   },
   "scripts": {
     "start": "node src/server.mjs",
     "dev": "node --watch src/server.mjs",
     "test": "node --test",
-    "check": "node --check src/server.mjs && node --test"
+    "check": "node --check src/server.mjs && node --test",
+    "spec:init": "npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec init --tools codex,claude --profile core --scope project",
+    "spec:check": "npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec validate --all --strict",
+    "verify": "npm run check && npm run spec:check"
   }
 }

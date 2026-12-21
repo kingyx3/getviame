@@ -1,22 +1,18 @@
 schema: spec-driven
 context: |
-  GetViaMe: cross-border traveller-powered shopping marketplace, Singapore-first, worldwide sourcing, future global corridors.
-  Read AGENTS.md, docs/product/brief.md, owner-answers-v0.12.md (and supersession history), wallet-policy.md, direct-charge-acceptance-v0.11.md, decisions.md, roadmap.md, domain-model.md, metrics.md (under docs/product), docs/engineering/architecture.md and agent-operations.md.
-  Google-only auth, PWA, GCP Singapore, dev/stg/prod GHA, aggregate initial infrastructure under S$50/month.
-  Inclusive max(S$1, 9% gross half-up), S$10 minimum total job, SGD-only contract/payment/payout, no Stripe FX, MSRP optional and indicative.
-  Sequential 7-day confirmation + 7-day dispute, 30-day acceptance-to-delivery max; valid traveller purchase-receipt-triggered 20% shopper penalty inclusive fee; Stripe Connect direct charges selected for design, Stripe-managed pricing/risk preferred if eligible, PayNow-only MVP; original-tender refunds, no customer-money or earnings wallet; exclusive platform payout control, mandatory platform-initiated refunds and independently funded shortfalls, weekly eligible cash payouts, refund and fresh funding on replacement (no funded rematch); platform-funded referral discounts stack on gross >=S$50, off until approved. Card auth deferred.
-  Detailed specs remain draft; no feature implementation authorized by v0.12.
-  Guest browse, lawful SG individual eligibility, 48h offer default, reviewed catalogue, transaction handover code, 14-day blind reviews, 5-order rate sample, consent amendments, cancellation notice + 7-day challenge, safe account lifecycle and controlled pilot per v0.12.
-  Existing minimal Node HTTP shell: npm start, npm test, npm run check.
-  Current behavior openspec/specs/; proposed changes openspec/changes/. Public repo: no PII, secrets or receipts.
+  GetViaMe: Singapore-first, traveller-powered shopping marketplace.
+  Read AGENTS.md first; follow docs/product/roadmap.md for the next eligible scope.
+  Product intent: docs/product/brief.md. Decision authority: docs/product/decisions.md and latest applicable owner-answer evidence. Current accepted behavior: openspec/specs/. Proposed requirements: openspec/changes/. Engineering: docs/engineering/architecture.md and verification.md.
+  For financial changes, also read docs/product/wallet-policy.md and direct-charge-acceptance-v0.11.md (including v0.12 additions). Do not bypass a mandatory gate or duplicate changing policy values here.
+  A draft or passing structural validation grants no implementation or launch approval. No secrets, receipts, PII or private operating thresholds in public Git.
+  Verification: npm run verify. Preserve requirement IDs, existing acceptance evidence and unrelated work.
 rules:
   proposal:
-    - State outcome, dependencies, non-goals, affected capabilities and decision IDs.
-    - Block material unresolved decisions and external clearance.
+    - State outcome, dependencies, non-goals, affected capabilities, decision IDs and applicable approval gates.
   specs:
-    - Stable requirement IDs, observable SHALL and WHEN/THEN; negative, boundary and concurrency cases.
-    - Do not conflate catalogue, request, order and money states; no mandatory MSRP or provider FX.
+    - Stable requirement IDs, observable SHALL and WHEN/THEN; negative, boundary and concurrency cases where applicable.
+    - Do not conflate catalogue, request, order or money states.
   design:
-    - State transitions, provenance, currency and rounding, rollback, cost and privacy; agent-operable evidence.
+    - Use one simplest viable approach; describe necessary state transitions, security, cost, rollback and evidence; link canonical policy rather than restating it.
   tasks:
-    - Approval/compliance gates before implementation; bounded tasks, test mapping, independent verification and archival readiness.
+    - Small testable increments; map requirements to evidence, respect scoped approvals and independent review, archive only after acceptance.

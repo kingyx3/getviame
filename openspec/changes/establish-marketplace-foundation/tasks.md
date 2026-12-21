@@ -2,6 +2,7 @@
 
 - [ ] 1.1 Resolve applicable decisions, compliance and cost gates; record approved revision
 - [ ] 1.2 Validate OpenSpec artifacts and dependencies
+- [ ] 1.3 After separate R-003A approval, build only a responsive local PWA shell with synthetic fixtures, browser smoke test and safe placeholder interactions; no external accounts, live data, cloud provisioning or money. Record exact approved scope, then proceed to later slices only when their own gates pass.
 - [ ] 2.1 Design identity/PWA and RBAC tests
 - [ ] 2.2 Design branch isolation and secret tests
 - [ ] 2.3 Verify cost model, emulator, operational permissions and runbooks; no provisioning without approval

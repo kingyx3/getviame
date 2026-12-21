@@ -15,6 +15,5 @@ jobs:
         with:
           node-version-file: .nvmrc
           check-latest: true
-      - run: npm run check
-      - name: Strict OpenSpec validation (pinned CLI)
-        run: npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec validate --all --strict
+      - name: Runtime and strict OpenSpec verification
+        run: npm run verify

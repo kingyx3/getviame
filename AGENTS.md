@@ -2,8 +2,8 @@
 
 ## Start every session
 1. Read this file, docs/product/brief.md, docs/product/roadmap.md and docs/product/decisions.md.
-2. Read docs/engineering/architecture.md, docs/engineering/agent-operations.md (if present), and openspec/config.yaml; inspect relevant current specs and active changes.
-3. Run git status and npm run check. Preserve unrelated work. Inspect the base branch and any open PRs before starting.
+2. Read docs/engineering/architecture.md, applicable agent operations and verification evidence, and openspec/config.yaml; inspect the current spec and only the relevant proposed changes. Read mandatory financial policies for any money-related scope.
+3. Inspect the base branch, PRs and `git status`; preserve unrelated work. Run `npm run verify` (or disclose blocked/unavailable checks).
 4. Choose the highest-priority approved, unblocked roadmap item; if none exists, stop with a concise decision request. Do not infer a product from the repository name.
 
 ## Sources of truth
@@ -21,7 +21,7 @@ If sources conflict, report the conflict. Do not silently overwrite an approved 
 3. Map requirements to executable tests; record dependencies, migration/rollback, security, observability and non-goals as appropriate.
 4. Obtain explicit human approval of new business behavior or material architectural decisions. Record approver, approved revision and scope in the change's decision record. Routine fixes within already-approved scope need no new product approval.
 5. Implement in a dedicated branch/worktree. Prefer small vertical increments; run tests as tasks complete. No direct pushes to protected branches; feature PRs target dev after approved environment bootstrap.
-6. Run OpenSpec strict validation, npm run check and all relevant new acceptance/integration/browser tests. If a gate cannot run, mark it BLOCKED, not PASS.
+6. Run `npm run verify` plus all relevant new acceptance/integration/browser tests. Adjust the shared verification command as implementation tooling evolves; do not remove checks. If a gate cannot run, mark it BLOCKED, not PASS.
 7. Have an independent reviewer or fresh agent session compare approved requirements against implementation and actual test evidence. Do not claim independence if unavailable.
 8. Fix failures within three attempts per failure category, then escalate with evidence. Do not weaken tests or broaden scope to obtain a pass.
 9. Open a PR with change ID, approval revision, test evidence, remaining risks and preview instructions. Archive/sync only after verification and acceptance (or an explicit delegated acceptance policy). Merge the spec delta and code together. Never archive incomplete work.
