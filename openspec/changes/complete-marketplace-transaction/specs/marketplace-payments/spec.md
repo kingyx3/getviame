@@ -1,12 +1,12 @@
 ## ADDED Requirements
 
 ### Requirement: PAY-001 Funded commitment
-The system SHALL accept an offer only once verified provider funding and any approved platform promotion backing cover the agreed total; no traveller purchase before funded.
+The system SHALL accept an offer only once verified PayNow funding (when cash is due) and any approved platform promotion backing cover the agreed total; no traveller purchase before funded.
 #### Scenario: Pending checkout
 - **WHEN** checkout redirect occurs without verified confirmation
 - **THEN** order remains awaiting funding and no binding acceptance
 #### Scenario: Confirmed
-- **WHEN** matching signed provider success and eligible funding verified
+- **WHEN** matching signed provider success and eligible funding verified for cash-due orders
 - **THEN** request becomes funded once
 #### Scenario: Late duplicate payment
 - **WHEN** competing payment succeeds after reservation expired or another offer funded
@@ -26,6 +26,9 @@ The system SHALL release normal traveller payment only after separate seven-day 
 #### Scenario: Window open
 - **WHEN** confirmation has not occurred or fewer than seven days since confirmation
 - **THEN** no release
+#### Scenario: Confirmed before the delivery cap
+- **WHEN** handover is manually confirmed on day 5 after funded acceptance and no dispute is open at the day 12 deadline
+- **THEN** the order may enter the first eligible weekly batch (for example day 14) if all other gates pass; do not impose a separate 30-day hold
 #### Scenario: Open dispute near deadline
 - **WHEN** dispute unresolved and provider retention deadline approaches
 - **THEN** no automatic seller release; alert human for approved exception, stop new incompatible commitments
@@ -91,7 +94,7 @@ The system SHALL aggregate eligible obligations by traveller into weekly SGD ban
 - **THEN** do not mark paid; exclude ineligible amount and reconcile failure without duplicate movement
 
 ### Requirement: PAY-009 External clearance and financial safeguards
-The system SHALL default live collection and promotional funding off until applicable written provider/counsel approval, verified cost/funding model, approved stable direct-charge configuration and every applicable mandatory acceptance criterion in direct-charge-acceptance-v0.11.md passes with revision-specific evidence. No waiver by feature flag, admin or AI. Keep refunds and existing obligations operational when new commitments paused.
+The system SHALL default live collection and promotional funding off until applicable written provider/counsel approval, verified cost/funding model, approved stable direct-charge configuration and every applicable mandatory acceptance criterion in direct-charge-acceptance-v0.11.md including its v0.12 section passes with revision-specific evidence. No waiver by feature flag, admin or AI. Keep refunds and existing obligations operational when new commitments paused.
 #### Scenario: Missing approval
 - **WHEN** user attempts live collection without required signoff
 - **THEN** unavailable and no funds taken
@@ -149,3 +152,118 @@ The system SHALL scope direct-charge operations to verified immutable connected-
 #### Scenario: Unverified gate
 - **WHEN** any mandatory applicable technical gate fails, lacks evidence or changes after validation
 - **THEN** release/live enablement blocked; existing obligations continue under approved fallback; no override to mark passed
+
+### Requirement: PAY-014 Consented amendments and exact accounting
+The system SHALL require bilateral consent and immutable contract version for price, variant or quantity change; preserve original delivery and provider deadlines, enforce S$10 minimum and approved cap; keep the current version until required same-merchant funding or the approved source-proportional original-tender refund and tender adjustments are verified and reconciled; recompute fees and traveller net without reassigning charges.
+
+#### Scenario: Increase
+- **WHEN** S$100 agreed changed to S$110 with both consents
+- **THEN** verify S$10 additional funding before effect; recompute gross fee S$9.90 and net S$100.10 before sourcing costs
+
+#### Scenario: Decrease
+- **WHEN** S$100 changed to S$90 by consent
+- **THEN** retain the S$100 version while the S$10 source-proportional refund is pending; on verified, reconciled success, activate the S$90 version with fee S$8.10 and net S$81.90 once
+
+#### Scenario: Reduction pending or unknown
+- **WHEN** a required refund or tender adjustment is pending or its outcome is unknown
+- **THEN** keep fulfilment and cancellation terms on the current version, reserve the adjustment, block overlapping amendments and affected payout, and reconcile before retry; accept timely cancellation or disputes without finalising conflicting money movements
+
+#### Scenario: Reduction fails without movement
+- **WHEN** all affected legs are authoritatively settled as failed or not executed and reconciliation confirms nothing moved
+- **THEN** close the proposal, keep the current version, release its adjustment hold if otherwise eligible, and notify both parties
+
+#### Scenario: Partial movement or conflicting event
+- **WHEN** some legs succeed but another fails, or cancellation or a dispute overtakes an unresolved reduction
+- **THEN** do not activate the revision automatically; preserve the current contract and amounts already moved, hold affected settlement and route for authorised reconciliation without duplicate refund or charge
+
+#### Scenario: Failure
+- **WHEN** increment fails or merchant/currency differs
+- **THEN** old contract remains effective, reconcile and return any surplus; no duplicate order
+
+#### Scenario: Deadline
+- **WHEN** amendment would reset collection or 30-day delivery limit
+- **THEN** reject
+
+### Requirement: PAY-015 Disjoint liabilities and reserve exposure
+The system SHALL reserve disjoint liabilities per allocation (refund replaces overlap; reservation is not payment), cap payouts by unreserved eligible obligations and reconciled available balance less protected liabilities/adjustments, enforce financial exposure and stress-reserve limits, prohibit early/instant payouts, and absorb ordinary processor/account/payout costs. Honour existing obligations and stop incompatible new exposure when coverage fails.
+
+#### Scenario: Overlap
+- **WHEN** S$91 eligible and S$91 held, of held amount S$40 reclassified as refund reserve, S$182 available and no other liabilities
+- **THEN** protect S$51 held plus S$40 refund reserve exactly once; cap payout S$91; no double subtraction
+
+#### Scenario: Fee shortfall
+- **WHEN** actual ordinary processor/account/payout costs exceed fee
+- **THEN** preserve promised seller net and existing refunds, stop new incompatible exposure and alert
+
+#### Scenario: Instant payout
+- **WHEN** traveller requests early or instant payout
+- **THEN** reject
+
+#### Scenario: Exposure
+- **WHEN** new order exceeds approved outstanding exposure
+- **THEN** block until resolved; no baggage capacity requirement
+
+### Requirement: PAY-016 Cancellation challenge and exception settlement
+The system SHALL apply PAY-006/007 cancellation refunds and penalty, with traveller retention of goods subject to law; compensation requires recorded notice plus a separate seven-day challenge, no open case and weekly payout. Route post-delivery complaints and nonordinary cancellations, overdue/no-show, restrictions and nonconforming goods to authorised review; no automatic seller release.
+
+#### Scenario: After purchase traveller cancels
+- **WHEN** traveller bought goods then cancels
+- **THEN** full applicable original-tender refund and eligible unfunded reopen; traveller bears sourcing loss
+
+#### Scenario: Challenge
+- **WHEN** compensation challenge open on day 7
+- **THEN** freeze compensation until authorised clearance
+
+#### Scenario: Before receipt shopper cancels
+- **WHEN** shopper cancels before valid purchase evidence
+- **THEN** full applicable original-tender refund, zero compensation and fee
+
+#### Scenario: Valid post-receipt shopper cancellation
+- **WHEN** ordinary shopper cancellation occurs after valid purchase evidence and before delivery
+- **THEN** 20% inclusive penalty, 80% source-proportional refund; traveller retains goods subject to law and compensation waits for cleared challenge
+
+#### Scenario: Mutual or restricted cancellation
+- **WHEN** both parties agree to cancel or government/transport restriction prevents delivery
+- **THEN** authorised review with shopper refund as recommended restriction baseline, mandatory remedies preserved, no automatic release
+
+#### Scenario: Post-delivery
+- **WHEN** shopper reports incorrect goods
+- **THEN** dispute, not ordinary cancellation penalty
+
+#### Scenario: Overdue
+- **WHEN** original 30-day limit expires without delivery
+- **THEN** exception review; no automatic release
+
+### Requirement: PAY-017 Provider limits and recovery
+The system SHALL use PayNow only; require approved inclusive tax treatment, provider fee adjustments, external debit/reserve monitoring, contractual lawful recovery of post-payout liabilities, and funded continuity/fallback for access loss, insolvency or shutdown. No arbitrary bank debit or reliance on future sales. If mandatory gate fails halt and escalate; preserve existing obligations.
+
+#### Scenario: Post payout refund
+- **WHEN** legally owed refund after bank payout
+- **THEN** approved independent funding/verified payer path and lawful recovery; no false refund success
+
+#### Scenario: External refund
+- **WHEN** merchant independently refunds charge
+- **THEN** reconcile and escalate fees/loss allocation under approved contract, no duplicate
+
+#### Scenario: Shutdown
+- **WHEN** continuity plan invoked
+- **THEN** maintain outstanding obligations via approved responsible party and auditable runbook
+
+#### Scenario: Wrong method
+- **WHEN** card or PayLah attempted
+- **THEN** not available
+
+### Requirement: PAY-018 Platform-only and mixed promotional funding
+When promotions are separately enabled, the system SHALL verify independent approved platform funding for promo-only orders, no invented charge; allocate refunds in integer cents by proportional floor and stable largest remainder, never exceed original tender; reconcile grants, fee and seller obligation, preserve exact original-tender monetary refunds.
+
+#### Scenario: Promo only
+- **WHEN** eligible S$50 fully promo funded with verified platform backing
+- **THEN** seller cash obligation S$45.50, no shopper charge, no new referrer reward
+
+#### Scenario: Mixed
+- **WHEN** S$100 with S$70 cash/S$30 promo cancelled after valid receipt
+- **THEN** refund S$56 cash, restore eligible S$24 promo, reconcile compensation and fee
+
+#### Scenario: Rounding
+- **WHEN** proportional refunds leave residual cents
+- **THEN** allocate stable largest remainder, total exact, no negative or excess tender refund

@@ -14,4 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - run: npm run check
+          check-latest: true
+      - name: Runtime and strict OpenSpec verification
+        run: npm run verify
